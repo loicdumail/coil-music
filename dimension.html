@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimension · COIL</title>
+<meta name="description" content="DIMENSION, le concept de soirées signé COIL : schranz, scénographie, écrans LED et installations sur mesure. Schranz to other dimensions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--card:#111;--ink:#f4f4f2;--soft:#a8a8a4;--hot:#e10600;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0;border-radius:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.wrap{max-width:1180px;margin:auto}
+.band{padding:clamp(64px,9vw,130px) max(5vw,16px)}
+.lbl{color:var(--hot);font-weight:600;font-size:15px;margin:0 0 10px;letter-spacing:.04em}
+h2{font-size:clamp(34px,6vw,70px);font-weight:800;font-stretch:65%;line-height:.95;margin:0 0 32px;text-transform:uppercase}
+
+/* barre du haut : retour vers COIL + langue */
+.top{position:fixed;inset:0 0 auto;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);transition:background .35s}
+.top.on{background:rgba(5,5,5,.9);border-bottom:1px solid var(--line)}
+.back{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.back img{height:22px;width:auto}
+.dnav{display:flex;gap:2px;margin-right:auto;margin-left:clamp(8px,3vw,40px)}
+.dnav a{text-decoration:none;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;font-stretch:80%;padding:8px 12px;color:var(--soft);position:relative;transition:color .3s}
+.dnav a::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:var(--hot);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.dnav a:hover,.dnav a.cur{color:#fff}.dnav a:hover::after,.dnav a.cur::after{transform:scaleX(1)}
+@media(max-width:560px){.dnav a{padding:8px 7px;font-size:12px}.dnav a::after{left:7px;right:7px}}
+.back span{transition:transform .3s}.back:hover span{transform:translateX(-4px)}
+.lang{display:flex;padding:2px;background:rgba(10,10,10,.75);border:1px solid rgba(255,255,255,.18);color:var(--soft);font:700 10px/1 Archivo,sans-serif;letter-spacing:.04em;cursor:pointer;position:relative;border-radius:999px}
+.lang span{position:relative;z-index:1;display:flex;align-items:center;gap:4px;padding:3px 7px;transition:color .3s}
+.lang svg{width:12px;height:8px}
+.lang::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);background:var(--hot);border-radius:999px;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.lang[aria-checked="true"]::before{transform:translateX(100%)}
+.lang[aria-checked="false"] span:first-child,.lang[aria-checked="true"] span:last-child{color:#fff}
+
+/* ouverture : logo sur la vidéo de live, passée en rouge sombre */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:100px 16px 70px}
+.hero video,.hero .tint,.hero .scan{position:absolute;inset:0;width:100%;height:100%}
+.hero video{object-fit:cover;filter:grayscale(1) sepia(1) hue-rotate(-50deg) saturate(5) contrast(1.2) brightness(.45)}
+.hero .tint{display:none}
+.hero .scan{background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px),radial-gradient(ellipse at center,transparent 30%,#050505 85%)}
+.hero .in{position:relative;z-index:2;display:grid;justify-items:center;gap:14px}
+.hero .logo{width:min(520px,82vw);filter:drop-shadow(0 0 40px rgba(225,6,0,.35))}
+.tag{margin:0;font-weight:800;font-stretch:72%;text-transform:uppercase;letter-spacing:.32em;font-size:clamp(13px,1.6vw,17px)}
+.by{margin:0;color:var(--soft);font-size:15px}
+.by b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;padding:13px 22px;font-weight:700;text-decoration:none;border:1px solid #fff;background:none;color:#fff;transition:color .3s,border-color .3s,transform .25s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--hot);transform:translateX(-101%) skewX(-12deg);transition:transform .35s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn{z-index:0}.btn:hover{border-color:var(--hot);transform:translateY(-2px)}.btn:hover::before{transform:translateX(0) skewX(0)}
+.btn.red{background:var(--hot);border-color:var(--hot)}.btn.red::before{background:#fff}.btn.red:hover{color:#0a0a0a;border-color:#fff}
+.btn svg{width:18px;height:18px}
+@media(prefers-reduced-motion:no-preference){.hero .logo{animation:breathe 6s ease-in-out infinite}@keyframes breathe{50%{filter:drop-shadow(0 0 70px rgba(225,6,0,.6));transform:scale(1.015)}}}
+@media(prefers-reduced-motion:reduce){.hero video{display:none}}
+
+/* concept */
+.lead{font-size:clamp(24px,3.2vw,40px);font-weight:600;font-stretch:85%;line-height:1.2;max-width:24ch;margin:0 0 56px}
+.lead em{font-style:normal;color:var(--hot)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.pillars div{background:var(--bg);padding:clamp(22px,3vw,36px)}
+.pillars b{display:block;font-size:13px;color:var(--hot);letter-spacing:.12em;margin-bottom:14px}
+.pillars h3{margin:0 0 10px;font-size:clamp(20px,2.2vw,26px);font-stretch:75%;text-transform:uppercase;line-height:1.1}
+.pillars p{margin:0;color:var(--soft)}
+.quote{margin:clamp(48px,6vw,80px) 0 0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.quote blockquote{margin:0;font-size:clamp(28px,4vw,52px);font-weight:800;font-stretch:65%;line-height:1;text-transform:uppercase}
+.quote blockquote span{color:var(--hot)}
+.quote p{margin:0;color:var(--soft)}
+@media(max-width:760px){.quote{grid-template-columns:1fr}}
+
+/* éditions */
+.ed{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);border-top:2px solid var(--hot);padding-top:clamp(22px,3vw,36px)}
+.ed .num{font-size:clamp(90px,14vw,190px);font-weight:800;font-stretch:62%;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--hot)}
+.ed h3{margin:0 0 6px;font-size:clamp(26px,3.4vw,40px);font-stretch:70%;text-transform:uppercase;line-height:1}
+.ed .when{margin:0 0 20px;color:var(--soft)}
+.ed .when b{color:var(--ink)}
+.ed p{margin:0 0 20px;max-width:62ch}
+.lu{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:8px}
+.lu li{border:1px solid var(--line);padding:8px 14px;font-weight:700;font-stretch:80%;text-transform:uppercase;letter-spacing:.04em}
+.lu li.me{background:var(--hot);border-color:var(--hot)}
+.lu small{font-weight:400;color:var(--soft);text-transform:none;letter-spacing:0;margin-left:6px}
+.lu li.me small{color:#fff}
+.next{margin-top:clamp(48px,6vw,80px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;background:var(--card);border:1px solid var(--line);padding:clamp(22px,3vw,36px)}
+.next h3{margin:0;font-size:clamp(22px,2.6vw,30px);font-stretch:72%;text-transform:uppercase}
+.next p{margin:4px 0 0;color:var(--soft)}
+
+footer{padding:36px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+footer a{text-decoration:none}footer a:hover{color:var(--hot)}
+
+.film{margin:0;border:1px solid var(--line);background:#000}
+.film video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.film figcaption{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-top:2px solid var(--hot)}
+.film figcaption b{text-transform:uppercase;font-stretch:75%;letter-spacing:.04em}.film figcaption span{color:var(--soft);font-size:14px}
+/* photos : bandes qui s'élargissent au survol, clic = plein écran */
+.strip{display:flex;gap:6px;height:clamp(340px,46vw,560px);margin-top:clamp(28px,4vw,48px)}
+.strip button{flex:1;position:relative;padding:0;border:0;background:#000;cursor:zoom-in;overflow:hidden;transition:flex .6s cubic-bezier(.2,.7,.2,1)}
+.strip img{width:100%;height:100%;object-fit:cover;filter:grayscale(.85) brightness(.55);transform:scale(1.08);transition:filter .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.strip button::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--hot);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.strip button span{position:absolute;left:12px;bottom:12px;font-weight:800;font-stretch:65%;font-size:22px;color:#fff;opacity:.6;transition:opacity .4s}
+.strip:hover button,.strip:focus-within button{flex:.7}
+.strip button:hover,.strip button:focus-visible{flex:5}
+.strip button:hover img,.strip button:focus-visible img{filter:none;transform:none}
+.strip button:hover::after,.strip button:focus-visible::after{transform:scaleX(1)}
+.strip button:hover span{opacity:1;color:var(--hot)}
+.hint{margin:12px 0 0;color:var(--soft);font-size:13px}
+.lb{padding:0;border:0;background:none;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#fff}
+.lb::backdrop{background:rgba(5,5,5,.94)}
+.lb[open]{display:grid;place-items:center}
+.lb img{max-width:92vw;max-height:84vh;object-fit:contain;box-shadow:0 0 80px rgba(225,6,0,.25)}
+.lb button{position:absolute;background:rgba(10,10,10,.7);color:#fff;border:1px solid var(--line);width:48px;height:48px;font-size:20px;cursor:pointer;transition:background .3s,border-color .3s}
+.lb button:hover{background:var(--hot);border-color:var(--hot)}
+.lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%;margin-top:-24px}.lb .nx{right:16px;top:50%;margin-top:-24px}
+.lb .ct{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.strip button,.strip img{transition:none}}
+@media(max-width:760px){.strip{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px}.strip button{aspect-ratio:1;flex:none!important}.strip button:first-child{grid-column:1/-1;aspect-ratio:3/2}.strip img{filter:grayscale(.4) brightness(.8);transform:none}.hint{display:none}}
+@media(max-width:760px){.pillars{grid-template-columns:1fr}.ed{grid-template-columns:1fr}.ed .num{font-size:96px}}
+/* aplats rouges adoucis : grain fin + dégradé rouge profond (moins agressif que le rouge pur) */
+:root{--red-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 .62'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(130% 160% at 0% 0%,#e0281e 0%,#c30a02 50%,#960600 100%)}
+.btn.red,.lu li.me{background-image:var(--red-tex)}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="back" href="index.html"><span>←</span><img src="img/logo.png" alt="COIL"></a>
+  <nav class="dnav" aria-label="Sections"><a href="#concept">Concept</a><a href="#videos">Vidéos</a><a href="#editions">Éditions</a></nav>
+  <button class="lang" type="button" role="switch" aria-checked="false" aria-label="Langue du site"><span><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/></svg>FR</span><span><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#uk)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>EN</span></button>
+</header>
+
+<section class="hero">
+  <video src="video/skyfall.mp4" poster="img/skyfall.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <span class="tint" aria-hidden="true"></span><span class="scan" aria-hidden="true"></span>
+  <div class="in">
+    <h1 style="margin:0"><img class="logo" src="img/dimension-logo.png" alt="DIMENSION"></h1>
+    <p class="tag">Schranz to other dimensions</p>
+    <p class="by">Un concept signé <b>COIL</b></p>
+    <div class="cta">
+      <a class="btn red" href="https://www.instagram.com/dimension_wav/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>Suivre @dimension_wav</a>
+      <a class="btn" href="#editions">Les éditions</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="concept">
+  <div class="wrap">
+    <p class="lbl">Le concept</p>
+    <p class="lead">Une expérience underground où <em>le son et le visuel fusionnent</em>, avec la schranz au cœur de la nuit.</p>
+    <div class="pillars">
+      <div><b>01</b><h3>Son et image</h3><p>En club, en salle ou en warehouse : une scénographie unique à chaque édition, avec écrans LED, structures conçues pour l'événement et contenus visuels sur mesure.</p></div>
+      <div><b>02</b><h3>La schranz au centre</h3><p>Chaque édition fait une place de choix à la schranz, assurée par COIL, en dialogue avec les autres styles de la nuit.</p></div>
+      <div><b>03</b><h3>Un line-up varié</h3><p>Des artistes invités venus d'horizons différents : hard techno, indus, acid et plus encore, pour une nuit qui évolue sans temps mort.</p></div>
+    </div>
+    <div class="quote">
+      <blockquote>Qui dit événement créé par COIL dit forcément schranz… <span>mais pas uniquement !</span></blockquote>
+      <p>Hardgroove, hard techno, indus, acid : chaque transition est construite avec précision pour donner au set une vraie dynamique, sans jamais perdre de vue la schranz.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="videos" style="padding-top:0">
+  <div class="wrap">
+    <p class="lbl">Vidéos</p>
+    <h2>Dimension en images</h2>
+    <figure class="film">
+      <video src="video/skyfall.mp4" poster="img/skyfall.jpg" controls preload="none" playsinline></video>
+      <figcaption><b>Dimension 01</b><span>Room45, Villeurbanne · septembre 2026</span></figcaption>
+    </figure>
+    <div class="strip" id="strip" aria-label="Photos de Dimension 01"></div>
+    <p class="hint">Survole pour agrandir, clique pour voir en grand.</p>
+    <dialog class="lb" id="lb" aria-label="Photo en grand"><img alt=""><button class="x" type="button" aria-label="Fermer">✕</button><button class="pv" type="button" aria-label="Photo précédente">←</button><button class="nx" type="button" aria-label="Photo suivante">→</button><span class="ct"></span></dialog>
+  </div>
+</section>
+
+<section class="band" id="editions" style="padding-top:0">
+  <div class="wrap">
+    <p class="lbl">Les éditions</p>
+    <h2>Dimension</h2>
+    <article class="ed">
+      <span class="num" aria-hidden="true">02</span>
+      <div>
+        <p class="lbl" style="margin-bottom:10px">Prochaine édition</p>
+        <h3>Dimension x Light or Shadow · Biarritz</h3>
+        <p class="when"><b>Vendredi 19 février 2027</b> · 23h59 – 6h · La Rhapsodie, 26 rue Chapelet</p>
+        <p>Dimension s'associe à Light or Shadow : quatre artistes, six heures de son et un écran LED géant, avec un show visuel calé sur chaque set.</p>
+        <ul class="lu">
+          <li class="me">COIL</li>
+          <li>Glaskeen</li>
+          <li>Who I Am</li>
+          <li>ARKN</li>
+        </ul>
+        <a class="btn red" href="https://shotgun.live/fr/events/dimension-x-light-or-shadow" target="_blank" rel="noopener">Prendre ma place ↗</a>
+      </div>
+    </article>
+    <article class="ed" style="margin-top:clamp(40px,6vw,72px)">
+      <span class="num" aria-hidden="true">01</span>
+      <div>
+        <h3>Room45 · Villeurbanne</h3>
+        <p class="when"><b>Vendredi 4 septembre 2026</b> · 23h – 6h · L'Avenue 45, Lyon</p>
+        <p>La première édition : COIL en all night long, rejoint au fil de la nuit par trois artistes invités.</p>
+        <ul class="lu">
+          <li class="me">COIL<small>all night long</small></li>
+          <li>Chast<small>hard techno, neo-rave, indus</small></li>
+          <li>Perle<small>schranz, techno émotionnelle</small></li>
+          <li>Jauks<small>hard techno sombre</small></li>
+        </ul>
+        <a class="btn" href="https://shotgun.live/fr/events/dimensioncoil" target="_blank" rel="noopener">Voir l'événement ↗</a>
+      </div>
+    </article>
+    <div class="next">
+      <div><h3>La suite arrive</h3><p>Abonne-toi pour être prévenu des prochaines éditions.</p></div>
+      <div class="cta" style="margin:0"><a class="btn red" href="https://www.instagram.com/dimension_wav/" target="_blank" rel="noopener">Suivre @dimension_wav</a><a class="btn" href="https://shotgun.live/fr/venues/dimension-event" target="_blank" rel="noopener">S'abonner sur Shotgun ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>DIMENSION · owned by <a href="index.html">COIL</a></span>
+  <a href="mailto:dimension.eventt@gmail.com">Contact : dimension.eventt@gmail.com</a>
+</footer>
+
+<script>
+{
+  const top=document.getElementById('top');
+  addEventListener('scroll',()=>top.classList.toggle('on',scrollY>40),{passive:true});
+  const dl=[...document.querySelectorAll(".dnav a")];addEventListener("scroll",()=>{let c=null;for(const a of dl){const s=document.querySelector(a.hash);if(s.getBoundingClientRect().top<innerHeight*.4)c=a}dl.forEach(a=>a.classList.toggle("cur",a===c))},{passive:true});
+  // même interrupteur FR / EN que la page principale (choix partagé entre les deux pages)
+  const EN={"Un concept signé":"A concept by","Suivre @dimension_wav":"Follow @dimension_wav","Les éditions":"Editions","Le concept":"The concept",
+"Une expérience underground où":"An underground experience where","le son et le visuel fusionnent":"sound and visuals merge",", avec la schranz au cœur de la nuit.":", with schranz at the heart of the night.",
+"Son et image":"Sound & vision","Scénographie, écrans LED et installations sur mesure : chaque édition est pensée comme une immersion totale.":"Stage design, LED screens and custom installations: every edition is built as a total immersion.",
+"La schranz au centre":"Schranz at the core","Chaque édition fait une place de choix à la schranz, assurée par COIL, en dialogue avec les autres styles de la nuit.":"Every edition gives schranz a special place, played by COIL, in dialogue with the other styles of the night.",
+"Un line-up varié":"A diverse line-up","Des artistes invités venus d'horizons différents : hard techno, indus, acid et plus encore, pour une nuit qui évolue sans temps mort.":"Guest artists from different backgrounds: hard techno, industrial, acid and more, for a night that keeps evolving with no dull moment.",
+"Vendredi 4 septembre 2026":"Friday, September 4, 2026","· 23h – 6h · L'Avenue 45, Lyon":"· 11 pm – 6 am · L'Avenue 45, Lyon",
+"La première édition : COIL en all night long, rejoint au fil de la nuit par trois artistes invités.":"The first edition: COIL all night long, joined through the night by three guest artists.",
+"hard techno, neo-rave, indus":"hard techno, neo-rave, industrial","schranz, techno émotionnelle":"schranz, emotional techno","hard techno sombre":"dark hard techno","Voir l'événement ↗":"See the event ↗","Vidéos":"Videos","Survole pour agrandir, clique pour voir en grand.":"Hover to expand, click to view full size.","Dimension en images":"Dimension in pictures","Room45, Villeurbanne · septembre 2026":"Room45, Villeurbanne · September 2026","Éditions":"Editions",
+"La suite arrive":"More to come","Abonne-toi pour être prévenu des prochaines éditions.":"Follow to be the first to know about the next editions.","Prochaine édition":"Next edition","Vendredi 19 février 2027":"Friday, February 19, 2027","· 23h59 – 6h · La Rhapsodie, 26 rue Chapelet":"· 11:59 pm – 6 am · La Rhapsodie, 26 rue Chapelet","Dimension s'associe à Light or Shadow : quatre artistes, six heures de son et un écran LED géant, avec un show visuel calé sur chaque set.":"Dimension teams up with Light or Shadow: four artists, six hours of sound and a giant LED screen, with a visual show synced to every set.","Prendre ma place ↗":"Get tickets ↗","S'abonner sur Shotgun ↗":"Follow on Shotgun ↗","Qui dit événement créé par COIL dit forcément schranz…":"An event created by COIL means schranz, of course…","mais pas uniquement !":"but not only!","Hardgroove, hard techno, indus, acid : chaque transition est construite avec précision pour donner au set une vraie dynamique, sans jamais perdre de vue la schranz.":"Hardgroove, hard techno, industrial, acid: every transition is built with precision to give the set real momentum, without ever losing sight of schranz.",
+"Contact : dimension.eventt@gmail.com":"Contact: dimension.eventt@gmail.com","Langue du site":"Site language"};
+  const FR=Object.fromEntries(Object.entries(EN).map(([f,e])=>[e,f])),sw=document.querySelector('.lang');
+  function apply(lang){const map=lang==='en'?EN:FR,w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+    while(n=w.nextNode()){const k=n.nodeValue.trim().replace(/\s+/g,' ');if(map[k])n.nodeValue=n.nodeValue.replace(n.nodeValue.trim(),map[k])}
+    const a=sw.getAttribute('aria-label');if(map[a])sw.setAttribute('aria-label',map[a]);
+    document.documentElement.lang=lang;sw.setAttribute('aria-checked',lang==='en')}
+  let lang='fr';try{if(localStorage.getItem('coil-lang')==='en')lang='en'}catch(e){}
+  sw.addEventListener('click',()=>{lang=lang==='fr'?'en':'fr';apply(lang);try{localStorage.setItem('coil-lang',lang)}catch(e){}});
+  if(lang==='en')apply('en');
+  // galerie photos
+  const P=[1,2,3,4,5,6,7],strip=document.getElementById("strip"),lb=document.getElementById("lb"),big=lb.querySelector("img"),ct=lb.querySelector(".ct");let cur=0;
+  strip.innerHTML=P.map((n,i)=>`<button type="button" aria-label="Photo ${i+1} sur ${P.length}"><img src="img/d${n}-s.jpg" alt="" loading="lazy"><span>${String(i+1).padStart(2,"0")}</span></button>`).join("");
+  const show=i=>{cur=(i+P.length)%P.length;big.src=`img/d${P[cur]}.jpg`;ct.textContent=`${String(cur+1).padStart(2,"0")} / ${String(P.length).padStart(2,"0")}`};
+  strip.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;show([...strip.children].indexOf(b));lb.showModal()});
+  lb.querySelector(".x").onclick=()=>lb.close();lb.querySelector(".pv").onclick=()=>show(cur-1);lb.querySelector(".nx").onclick=()=>show(cur+1);
+  lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+  lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)});
+}
+</script>
+</body>
+</html>

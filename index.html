@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COIL · DJ et producteur schranz, Lyon</title>
+<meta name="claude:search" content="Site officiel de COIL, DJ et producteur schranz, industrial et hard techno basé à Lyon. Fond noir, grand logo CØÍL sur une photo de live, bandeau qui défile, total des abonnés et des streams sur toutes les plateformes et auditeurs mensuels Spotify, top 3 des morceaux, artistes qui jouent ses tracks, dates, galerie photo, bio et demande de rider. Une page d'artiste façon press kit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--card:#151515;--ink:#f4f4f2;--soft:#a8a8a4;--hot:#e10600;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+h2{font-size:clamp(36px,6.5vw,76px);font-weight:800;font-stretch:65%;line-height:.95;margin:0 0 36px;text-transform:uppercase}
+.lbl{color:var(--hot);font-weight:600;font-size:15px;margin:0 0 10px}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+
+/* menu pilule */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 16px;border-radius:999px;background:rgba(20,20,20,.82);backdrop-filter:blur(10px);border:1px solid var(--line);max-width:calc(100% - 24px)}
+nav .logo img{height:26px;width:auto;margin-right:10px}
+nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .links a{text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:999px;white-space:nowrap}
+nav .links a:hover{background:rgba(255,255,255,.08)}
+nav .links a.book{background:var(--hot);color:#fff}
+
+/* accueil */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;background:#000 url(img/p4.jpg) 62% 22%/cover;padding-bottom:28px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(10,10,10,.97))}
+.hero .wrap{position:relative;width:100%;margin:auto auto 0}
+.hero h1{margin:0}
+.hero h1 img{width:min(230px,51vw);filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 22px rgba(225,6,0,.5))}
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.soc a{text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.35)}
+.soc a:hover{border-color:var(--hot);color:var(--hot)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--hot);color:#fff;font-weight:600;text-decoration:none;margin:0 10px 10px 0;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:rgba(0,0,0,.3);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+
+/* bandeau qui défile */
+.marq{overflow:hidden;background:var(--hot);color:#fff;white-space:nowrap;padding:14px 0}
+.marq div{display:inline-flex;gap:28px;padding-right:28px;font-size:clamp(20px,3vw,30px);font-weight:800;font-stretch:65%;text-transform:uppercase}
+.marq.dark{background:none;color:var(--ink);padding:8px 0}
+.marq.dark div{font-size:clamp(34px,6vw,72px)}
+.marq.dark div span:nth-child(even){color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.marq div{animation:run 30s linear infinite}.marq.rev div{animation-direction:reverse}@keyframes run{to{transform:translateX(-100%)}}}
+
+/* chiffres */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px}
+.stat{text-decoration:none;border-top:2px solid var(--hot);padding-top:16px}
+.stat b{display:block;font-size:clamp(56px,8vw,104px);font-weight:800;font-stretch:62%;line-height:1}
+.stat span{color:var(--soft);font-weight:600}
+.asof{color:var(--soft);font-size:14px;margin:26px 0 0}
+
+/* musique */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.cover{aspect-ratio:1;border-radius:14px;background:#000 url(img/p2.jpg) center/cover;display:grid;align-content:end;padding:24px;position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.85))}
+.cover *{position:relative}
+.cover small{color:var(--hot);font-weight:600}
+.cover b{font-size:clamp(34px,5vw,60px);font-weight:800;font-stretch:65%;line-height:1;text-transform:uppercase}
+.cover span{color:var(--soft);margin-bottom:16px}
+.tracks{list-style:none;padding:0;margin:0;counter-reset:t}
+.tracks a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px 0;border-top:1px solid var(--line);text-decoration:none}
+.tracks a::before{counter-increment:t;content:counter(t);font-size:clamp(44px,6vw,72px);font-weight:800;font-stretch:62%;line-height:1;color:var(--hot);width:1.1ch}
+.tracks b{display:block;font-size:clamp(21px,2.6vw,30px);font-weight:800;font-stretch:75%;line-height:1.1}
+.tracks span{color:var(--soft)}
+.tracks em{font-style:normal;font-weight:600;font-size:15px;border:2px solid var(--ink);border-radius:999px;padding:9px 16px;white-space:nowrap}
+.tracks a:hover em{background:var(--hot);border-color:var(--hot);color:#fff}
+
+/* dates */
+.next{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:center;background:var(--card);border-radius:16px;padding:clamp(20px,3vw,36px);margin-bottom:56px}
+.next:has(+ .next){margin-bottom:20px}
+.next time{text-align:center;font-weight:800;font-stretch:62%;line-height:.9;color:var(--hot);text-transform:uppercase}
+.next time b{display:block;font-size:clamp(56px,8vw,96px)}
+.next time span{font-size:22px}
+.next h3{margin:0;font-size:clamp(22px,3vw,34px);font-stretch:75%;line-height:1.1}
+.next p{margin:6px 0 0;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:9px 18px}
+
+/* vidéos : grande vidéo à la une + grille ; vignettes passées en rouge (DA sans bleu) */
+.vids{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 18px;margin-bottom:32px}
+.vid{margin:0;display:flex;flex-direction:column;grid-column:span 2}
+.vid.big{grid-column:1/-1}
+.vplay{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden}
+.vid.big .vplay{aspect-ratio:21/9}
+.vplay img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.1) brightness(.7);transition:filter .4s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.vplay::after{content:"";position:absolute;inset:0;background:#8a0000;mix-blend-mode:color;pointer-events:none}
+.vplay:hover img,.vplay:focus-visible img{transform:scale(1.06);filter:grayscale(1) contrast(1.1) brightness(.95)}
+.pi{position:absolute;z-index:1;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border:2px solid #fff;display:grid;place-items:center;transition:background .3s,border-color .3s,transform .3s}
+.pi::before{content:"";margin-left:5px;border-left:16px solid #fff;border-block:10px solid transparent}
+.vid.big .pi{width:84px;height:84px;margin:-42px 0 0 -42px}.vid.big .pi::before{border-left-width:24px;border-block-width:15px;margin-left:7px}
+.vplay:hover .pi,.vplay:focus-visible .pi{background:var(--hot);border-color:var(--hot);transform:scale(1.1)}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.vid figcaption{display:flex;flex-direction:column;gap:3px;padding-top:12px}
+.vid figcaption b{font-size:17px;line-height:1.25}.vid.big figcaption b{font-size:clamp(19px,2vw,24px)}
+.vid figcaption span{color:var(--soft);font-size:14px}
+@media(max-width:760px){.vids{grid-template-columns:1fr}.vid,.vid.big{grid-column:auto}.vid.big .vplay{aspect-ratio:16/9}.vid.big .vplay,.vid.big iframe{flex:none;aspect-ratio:16/9}}
+
+/* bio */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about img{border-radius:14px;width:100%;position:sticky;top:100px}
+.about p{max-width:62ch;margin-top:0}
+
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.mail{display:inline-block;font-size:clamp(24px,3.6vw,42px);font-weight:800;font-stretch:70%;color:var(--hot);text-decoration:none;margin:4px 0 20px}
+form{background:var(--card);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+form h3{margin:0;font-size:24px;font-stretch:75%}
+form p{margin:0;color:var(--soft);font-size:15px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--soft)}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:#0a0a0a;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+.checks{display:flex;flex-wrap:wrap;gap:18px}
+.checks label{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:16px;min-height:44px}
+.checks input{width:20px;height:20px;min-height:0;accent-color:var(--hot)}
+#done{color:var(--ink);font-size:15px}
+footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+@media(max-width:760px){.feat,.about,.book{grid-template-columns:1fr}.about img{position:static}.next{grid-template-columns:auto minmax(0,1fr)}.next .btn{grid-column:1/-1}nav .logo img{height:22px;margin-right:4px}}
+/* DA rouge, noir, blanc : photos en duotone rouge ou noir et blanc, aucun bleu */
+.hero,.cover{background-color:#8a0000;background-blend-mode:luminosity}
+.about img{filter:grayscale(1) contrast(1.15)}
+.next{background:var(--hot)}.next time,.next p{color:#fff}.next .btn{background:#0a0a0a}
+.stat b{color:var(--hot)}
+#booking{background:var(--hot)}#booking .lbl,#booking .mail{color:#fff}#booking .soc a{background:#0a0a0a;border-color:#0a0a0a}#booking .soc a:hover{color:#fff}
+#booking form .btn{background:var(--hot)}
+/* survol des boutons : balayage oblique, levée et lueur rouge */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:color .35s,transform .25s,box-shadow .35s}
+.btn::before{content:"";position:absolute;top:0;bottom:0;left:-20%;width:140%;z-index:-1;background:#fff;transform:translateX(-105%) skewX(-24deg);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.btn:hover,.btn:focus-visible{color:#0a0a0a;transform:translateY(-3px);box-shadow:0 12px 32px -8px rgba(225,6,0,.85)}
+.btn:hover::before,.btn:focus-visible::before{transform:translateX(0) skewX(-24deg)}
+.btn.ghost::before{background:var(--hot)}
+.btn.ghost:hover,.btn.ghost:focus-visible{color:#fff;box-shadow:inset 0 0 0 2px var(--hot),0 12px 32px -8px rgba(225,6,0,.85)}
+.btn:active{transform:translateY(0) scale(.96)}
+nav .links a,.soc a,.tracks em,.chips li{transition:background .3s,color .3s,border-color .3s,transform .25s}
+nav .links a.book:hover{background:#fff;color:#0a0a0a}
+.soc a:hover,.tracks a:hover em{transform:translateY(-2px)}
+.tracks a::before{transition:transform .3s}.tracks a:hover::before{transform:scale(1.15)}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
+/* bloc des totaux */
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.tot{background:var(--card);border-radius:18px;padding:clamp(22px,3.5vw,40px);display:grid;align-content:start}
+.tot.red{background:var(--hot)}
+.tot .k{margin:0 0 6px;font-weight:600;color:var(--soft)}.tot.red .k{color:#fff}
+.tot>b{font-size:clamp(72px,12vw,150px);font-weight:800;font-stretch:62%;line-height:.9}
+.tot>span{font-size:18px;font-weight:600;margin:6px 0 22px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px;text-decoration:none}
+.bar i{height:10px;border-radius:5px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--hot);border-radius:5px}
+.tot.red .bar i{background:rgba(0,0,0,.25)}.tot.red .bar i::after{background:#fff}
+.bar em{font-style:normal;font-weight:600;text-align:end}
+.bar:hover{text-decoration:underline}
+.fine{color:var(--soft);font-size:14px;margin:18px 0 0}
+/* accueil sur téléphone : contenu bas pour laisser voir le visage */
+@media(max-width:760px){.hero .soc{display:none}.hero h1 img{width:min(230px,51vw);margin-bottom:22px}.hero{background-position:64% 50%}}
+.aud2{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:18px;text-decoration:none}
+.aud2 b{font-size:clamp(48px,7vw,80px);font-weight:800;font-stretch:62%;line-height:.95;color:var(--hot)}
+.aud2 span{font-weight:600}
+/* bloc unique abonnés + streams, puis bandeau Spotify */
+.totals{display:block}
+.tot.big{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,5vw,64px)}
+.tot.big>div{display:grid;align-content:start}
+.tot.big b{font-size:clamp(72px,11vw,140px);font-weight:800;font-stretch:62%;line-height:.9}
+.tot.big>div>span{font-size:18px;font-weight:600;margin:6px 0 22px}
+.live{margin-top:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;background:var(--card);border-radius:18px;padding:clamp(20px,3vw,32px) clamp(22px,3.5vw,40px);text-decoration:none}
+.live:hover{outline:2px solid var(--hot)}
+.live .dot{width:14px;height:14px;border-radius:50%;background:var(--hot);align-self:center;box-shadow:0 0 0 0 rgba(225,6,0,.7)}
+.live .lp{font-weight:600;color:var(--soft)}
+.live b{font-size:clamp(48px,7vw,84px);font-weight:800;font-stretch:62%;line-height:1;color:var(--hot)}
+.live>span:last-child{font-size:18px;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.live .dot{animation:pulse 1.6s infinite}@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(225,6,0,0)}100%{box-shadow:0 0 0 0 rgba(225,6,0,0)}}}
+/* un seul bloc : deux totaux côte à côte, sans barres */
+.tot.big{grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,28px) clamp(16px,4vw,64px);align-items:start}
+.tot.big>div+div{border-left:2px solid rgba(255,255,255,.35);padding-left:clamp(16px,4vw,64px)}
+.tot.big b{font-size:clamp(52px,11vw,140px)}
+.tot.big>div>span{margin-bottom:0;font-size:clamp(15px,1.8vw,18px)}
+.tot.big{grid-template-columns:repeat(3,minmax(0,1fr))}.tot.big b{font-size:clamp(40px,10vw,140px)}
+.tot.big{grid-template-columns:repeat(4,minmax(0,1fr))}.tot.big b{font-size:clamp(40px,9vw,128px)}
+@media(max-width:600px){.tot.big{grid-template-columns:1fr 1fr}.tot.big>div:nth-of-type(3){border-left:0;padding-left:0}.tot.big b{font-size:clamp(52px,15vw,96px)}}
+/* curseur : traînée rouge façon comète (souris uniquement) */
+.trail{position:fixed;inset:0;z-index:99;pointer-events:none;display:none}
+.trail i{position:absolute;top:0;left:0;border-radius:50%;background:var(--hot);will-change:transform}
+.trail i:first-child{background:#fff;box-shadow:0 0 0 3px var(--hot);transition:width .2s,height .2s,margin .2s}
+.trail.big i:first-child{width:6px!important;height:6px!important;margin:-3px 0 0 -3px!important;box-shadow:none}
+/* au survol d'un lien/bouton : cube 3D en fil de fer autour du point, qui tourne selon le mouvement de la souris */
+.trail .cube{position:absolute;top:0;left:0;width:0;height:0;opacity:0;transition:opacity .2s;will-change:transform}
+.trail.big .cube{opacity:1}
+.cube b{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;transform-style:preserve-3d}
+.cube s{position:absolute;inset:0;border:1.5px solid #fff;background:rgba(225,6,0,.16)}
+.cube s:nth-child(1){transform:translateZ(11px)}.cube s:nth-child(2){transform:rotateY(180deg) translateZ(11px)}.cube s:nth-child(3){transform:rotateY(90deg) translateZ(11px)}.cube s:nth-child(4){transform:rotateY(-90deg) translateZ(11px)}.cube s:nth-child(5){transform:rotateX(90deg) translateZ(11px)}.cube s:nth-child(6){transform:rotateX(-90deg) translateZ(11px)}
+@media(pointer:fine) and (prefers-reduced-motion:no-preference){html.cc,html.cc *{cursor:none!important}html.cc .trail{display:block}}
+/* top 3 : pochette avec petit numéro en badge */
+.tracks a::before{content:none}
+.tracks .art{position:relative;counter-increment:t;width:clamp(72px,9vw,104px);aspect-ratio:1;flex:none}
+.tracks .art img{width:100%;height:100%;object-fit:cover;border-radius:10px;box-shadow:0 10px 24px -10px rgba(0,0,0,.8);transition:transform .3s}
+.tracks .art::after{content:counter(t);position:absolute;top:-8px;left:-8px;width:28px;height:28px;border-radius:50%;background:var(--hot);color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg)}
+.tracks a:hover .art img{transform:scale(1.06) rotate(-2deg)}
+/* angles droits partout (sauf curseur et point live) */
+*:not(.trail i):not(.dot),*::before,*::after{border-radius:0!important}
+/* barre du haut : pleine largeur, devient noire au scroll, barre de progression rouge,
+   bloc rouge en biais qui glisse sous le lien survolé ou la section en cours, texte qui roule */
+nav{top:0;left:0;right:0;transform:none;max-width:none;justify-content:space-between;padding:16px max(5vw,16px);background:transparent;border:0;border-bottom:1px solid transparent;backdrop-filter:none;transition:background .35s,padding .35s,border-color .35s}
+nav.on{background:rgba(10,10,10,.92);padding-block:8px;border-bottom-color:var(--line)}
+nav .logo img{height:30px;transition:height .35s}nav.on .logo img{height:24px}
+nav .links{position:relative;gap:4px}
+nav .links a{position:relative;z-index:1;background:none!important;padding:10px 14px;text-transform:uppercase;font-stretch:80%;letter-spacing:.02em;transition:color .3s}
+nav .links a span{display:block;position:relative;overflow:hidden;line-height:1.2}
+nav .links a span::after{content:attr(data-t);position:absolute;left:0;top:100%;color:var(--hot)}
+nav .links a span,nav .links a span::after{transition:transform .35s cubic-bezier(.7,0,.2,1)}
+nav .links a:hover span{transform:translateY(-100%)}
+nav .links a.cur span::after,nav .links a.book span::after{color:#fff}
+.ind{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;background:var(--hot);transform:skewX(-16deg);opacity:0;transition:left .45s cubic-bezier(.7,0,.2,1),width .45s cubic-bezier(.7,0,.2,1),opacity .3s}
+nav .links a.book{margin-left:10px;background:#fff!important;color:#0a0a0a}
+nav .links a.book span::after{color:var(--hot)}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--hot);transform-origin:left;transform:scaleX(var(--p,0))}
+/* Dimension : son événement, signalé par un petit "EVENT" en dessous */
+nav .links a.dim{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px 14px 4px;margin-left:8px;border-left:1px solid var(--line);overflow:hidden}
+nav .links a.dim span{overflow:visible}nav .links a.dim:hover span{transform:none;color:transparent}nav .links a.dim span::after{top:0;transform:translateY(130%);opacity:0;transition:transform .35s cubic-bezier(.7,0,.2,1),opacity .2s}nav .links a.dim:hover span::after{transform:none;opacity:1;color:#fff}
+nav .links a.dim small{font-size:8.5px;line-height:1;letter-spacing:.42em;margin-right:-.42em;color:rgba(255,255,255,.42);font-weight:600;margin-top:2px;transition:color .3s,letter-spacing .35s}
+nav .links a.dim small::before{content:"";display:inline-block;width:4px;height:4px;background:var(--hot);margin:0 5px 1px 0;vertical-align:middle;animation:dimblink 1.6s steps(1) infinite}
+nav .links a.dim:hover small{color:#fff;letter-spacing:.5em}
+@keyframes dimblink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){nav .links a.dim small::before{animation:none}}
+@media(max-width:760px){nav .links a{padding:10px 9px}nav .links a.book{margin-left:4px}}
+@media(prefers-reduced-motion:reduce){.ind,nav .links a span{transition:none}}
+/* vidéo d accueil : passée en rouge (DA sans bleu) ; photo p4 en secours si animations réduites */
+.hvid,.htint{position:absolute;inset:0;width:100%;height:100%}
+.hvid{object-fit:cover;object-position:50% 40%;z-index:0}
+/* teinte rouge incrustée dans video/hero-red.mp4 : Safari ne mélange pas mix-blend-mode avec une vidéo */
+.htint{display:none}
+.hero::before{z-index:2}.hero .wrap{z-index:3}
+@media(prefers-reduced-motion:reduce){.hvid,.htint{display:none}}
+/* dates passées : année en rouge, lieu, ville */
+.past-h{font-size:clamp(28px,4vw,44px);margin:0 0 12px}
+.past{list-style:none;margin:0 0 56px;padding:0;border-top:1px solid var(--line)}
+.past li{display:grid;grid-template-columns:5.5ch minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.past time{font-weight:800;font-stretch:62%;font-size:24px;color:var(--hot)}
+.past b{font-weight:700;font-size:clamp(17px,2vw,21px)}
+.past span{color:var(--soft);font-size:15px;text-align:right}
+/* interrupteur FR / EN : petite pilule arrondie avec drapeaux, accrochée sous le bandeau à droite */
+.lang{position:absolute;top:calc(100% + 10px);right:max(5vw,16px);display:flex;padding:2px;background:rgba(10,10,10,.75);border:1px solid rgba(255,255,255,.18);color:var(--soft);font:700 11px/1 inherit;font-family:inherit;letter-spacing:.04em;cursor:pointer;backdrop-filter:blur(6px);font-size:10px}
+.lang span{position:relative;z-index:1;display:flex;align-items:center;gap:4px;padding:3px 7px;transition:color .3s}
+.lang svg{width:12px;height:8px;display:block;flex:none}
+.lang::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);background:var(--hot);transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.lang.lang.lang,.lang.lang.lang::before{border-radius:999px!important}
+.lang[aria-checked="true"]::before{transform:translateX(100%)}
+.lang[aria-checked="false"] span:first-child,.lang[aria-checked="true"] span:last-child{color:#fff}
+.lang:hover{border-color:var(--hot)}
+/* boutons réseaux : logo en couleur de marque ; au survol le bouton se remplit de cette couleur */
+.soc a{--sb:#0a0a0a;display:inline-flex;align-items:center;gap:8px;padding:9px 15px 9px 12px;background:var(--sb);border:1px solid rgba(255,255,255,.14);color:#fff}
+.soc a svg{width:18px;height:18px;flex:none;color:var(--b);transition:color .3s,transform .3s}
+.soc a:hover,#booking .soc a:hover{--sb:var(--b);background:var(--b);border-color:var(--b);color:#fff;box-shadow:0 8px 22px -8px var(--b)}
+.soc a:hover svg{color:#fff;transform:scale(1.12) rotate(-6deg)}
+#booking .soc a:hover{border-color:#fff}
+/* bandeau croisé : bande rouge par-dessus, bande noire en contour qui défile en sens inverse */
+.xband{position:relative;height:clamp(96px,13vw,150px);overflow:hidden;background:var(--bg)}
+.xband .marq{position:absolute;left:-6%;width:112%;top:50%;padding:12px 0}
+.xband .x1{transform:translateY(-50%) rotate(-2.5deg);z-index:2;box-shadow:0 10px 30px -10px rgba(0,0,0,.8)}
+.xband .x2{transform:translateY(-50%) rotate(2deg);background:#181818;border-block:1px solid var(--line)}
+.xband .marq div{align-items:center;gap:26px;padding-right:26px;font-size:clamp(18px,2.6vw,28px);font-stretch:72%;letter-spacing:.04em}
+.marq .o{color:transparent;-webkit-text-stroke:1.2px #fff}
+.xband .x2 div{color:rgba(255,255,255,.5)}.xband .x2 .o{-webkit-text-stroke-color:rgba(255,255,255,.45)}
+.marq .sep{display:inline-block;width:34px;height:1px;background:currentColor;opacity:.7}
+@media(prefers-reduced-motion:no-preference){.xband .x1 div{animation-duration:38s}.xband .x2 div{animation-duration:46s}}
+/* encart Dimension sur la page principale */
+.dimtease{padding:clamp(40px,6vw,80px) max(5vw,16px);background:radial-gradient(ellipse at 20% 50%,rgba(225,6,0,.22),transparent 60%),#050505;border-block:1px solid var(--line)}
+.dimtease .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center;text-decoration:none}
+.dimtease img{width:100%;max-width:360px;margin:auto;filter:drop-shadow(0 0 30px rgba(225,6,0,.35));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.dimtease h2{margin-bottom:16px}.dimtease p{margin:0 0 22px;color:var(--soft);max-width:46ch}.dimtease .lbl{margin-bottom:10px}
+.dimtease .wrap:hover img{transform:scale(1.04) rotate(-1deg)}
+@media(max-width:760px){.dimtease .wrap{grid-template-columns:1fr}.dimtease img{max-width:240px}}
+/* bio : texte qui chevauche le bas de la photo, parallaxe au défilement (--p de -1 à 1) */
+#bio{overflow:hidden}
+.about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;align-items:start;--p:0}
+.bio-ph{grid-column:1/9;grid-row:1;margin:0;overflow:hidden;position:relative;transform:translate3d(0,calc(var(--p) * 40px),0);will-change:transform}
+.bio-ph img{position:static!important;border-radius:0;width:100%;display:block;transform:scale(1.12) translate3d(0,calc(var(--p) * -30px),0);will-change:transform}
+.bio-ph::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,#000)}
+.bio-tx{grid-column:6/13;grid-row:1;align-self:end;position:relative;z-index:2;margin-top:clamp(280px,32vw,460px);background:rgba(0,0,0,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:3px solid var(--hot);padding:clamp(24px,3.5vw,48px);transform:translate3d(0,calc(var(--p) * -90px),0);will-change:transform}
+.bio-tx h2{font-size:clamp(44px,7vw,92px);margin-left:calc(-1 * clamp(40px,7vw,120px));text-shadow:0 4px 30px rgba(0,0,0,.6);transform:translate3d(calc(var(--p) * -30px),0,0)}
+@media(max-width:760px){.bio-ph,.bio-tx{grid-column:1/-1}.bio-tx{margin-top:70vw;transform:translate3d(0,calc(var(--p) * -40px),0)}.bio-tx h2{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.bio-ph,.bio-ph img,.bio-tx,.bio-tx h2{transform:none!important}}
+/* bloc rouge chiffres : projecteur noir qui suit la souris + lignes de scan + chiffres qui glitchent */
+.tot.big{position:relative;overflow:hidden;isolation:isolate}
+.tot.big::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 6px);opacity:0;transition:opacity .45s;animation:totscan 1.2s linear infinite}
+.tot.big:hover::after{opacity:.4}
+.tot.big canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.tot.big>div{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tot.big>div:hover{transform:translateY(-8px)}
+.tot.big>div:hover b{animation:totglitch .32s steps(2) 2}
+@keyframes totscan{to{background-position:0 12px}}
+@keyframes totglitch{0%{text-shadow:5px 0 #000,-5px 0 #fff;transform:translateX(3px) skewX(-6deg)}50%{text-shadow:-4px 0 #000,4px 0 rgba(255,255,255,.7);transform:translateX(-3px) skewX(4deg)}100%{text-shadow:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.tot.big::after,.tot.big>div:hover b{animation:none}.tot.big>div:hover{transform:none}}
+/* tournée : onglets villes / collectifs / pays + liste façon index */
+.reach{margin:0 0 56px}
+.rtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.rtabs button{all:unset;cursor:pointer;display:grid;gap:4px;padding:18px 0 16px;border-bottom:1px solid var(--line);position:relative;color:rgba(255,255,255,.28);transition:color .3s}
+.rtabs button+button{padding-left:clamp(14px,3vw,32px);border-left:1px solid var(--line)}
+.rtabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--hot);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.rtabs button[aria-selected=true]{color:#fff}.rtabs button[aria-selected=true]::after{transform:none}.rtabs button:hover{color:#fff}
+.rtabs button:focus-visible{outline:2px solid var(--hot);outline-offset:-2px}
+.rtabs b{font-size:clamp(56px,9vw,120px);font-weight:800;font-stretch:62%;line-height:.85}
+.rtabs button[aria-selected=true] b{color:var(--hot)}
+.rtabs span{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
+.rlist{list-style:none;margin:0;padding:0;columns:2 320px;column-gap:clamp(24px,5vw,64px)}
+.rlist li{break-inside:avoid;border-bottom:1px solid var(--line);animation:rin .5s cubic-bezier(.2,.8,.2,1) both}
+.rlist li:nth-child(2){animation-delay:.03s}.rlist li:nth-child(3){animation-delay:.06s}.rlist li:nth-child(4){animation-delay:.09s}.rlist li:nth-child(5){animation-delay:.12s}.rlist li:nth-child(6){animation-delay:.15s}.rlist li:nth-child(n+7){animation-delay:.18s}
+.rlist li>*{display:grid;grid-template-columns:3.2ch minmax(0,1fr) auto auto;gap:14px;align-items:baseline;padding:14px 8px;color:inherit;text-decoration:none;background:linear-gradient(var(--hot),var(--hot)) 0 0/0 100% no-repeat;transition:background-size .4s cubic-bezier(.7,0,.2,1),padding .3s}
+.rlist i{font-style:normal;font-size:12px;font-weight:600;color:var(--hot);letter-spacing:.1em;transition:color .3s}
+.rlist span{font-size:clamp(26px,3.4vw,42px);font-weight:800;font-stretch:65%;text-transform:uppercase;line-height:1}
+.rlist small{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);transition:color .3s}
+.rlist em{font-style:normal;font-weight:700;transition:transform .3s}
+.rlist li>*:hover{background-size:100% 100%;padding-left:16px}
+.rlist li>*:hover i,.rlist li>*:hover small{color:#fff}.rlist li>a:hover em{transform:translate(3px,-3px)}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:600px){.rtabs span{font-size:10px;letter-spacing:.12em}.rlist li>*{gap:10px;padding:12px 4px}}
+@media(prefers-reduced-motion:reduce){.rlist li{animation:none}.rlist li>*,.rtabs button::after{transition:none}}
+/* boutons du hero : au défilement, se penchent jusqu à être parallèles à la bande rouge (-2.5deg), prennent de l épaisseur et reculent un peu */
+.hbtns{display:inline-block;--p:0;transform-origin:30% 100%;transform:perspective(700px) rotate(calc(var(--p) * -2.5deg)) rotateX(calc(var(--p) * 22deg)) translateZ(calc(var(--p) * -45px));filter:drop-shadow(0 calc(var(--p) * 3px) 0 #8a0300) drop-shadow(0 calc(var(--p) * 3px) 0 #5a0200) drop-shadow(0 calc(var(--p) * 3px) 0 #2a0000) drop-shadow(0 calc(var(--p) * 18px) calc(var(--p) * 14px) rgba(0,0,0,.6));will-change:transform}
+.hbtns .btn:last-child{margin-right:0}
+@media(prefers-reduced-motion:reduce){.hbtns{transform:none;filter:none}}
+/* aplats rouges adoucis : grain fin + dégradé rouge profond (moins agressif que le rouge pur) */
+:root{--red-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 .62'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(130% 160% at 0% 0%,#e0281e 0%,#c30a02 50%,#960600 100%)}
+nav .links a.book,.btn:where(:not(.ghost)),.marq,.next,#booking,.tot.red{background-image:var(--red-tex)}
+.tracks .sc{display:flex;align-items:baseline;gap:6px;margin-top:4px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.tracks .sc b{display:inline;font-size:15px;letter-spacing:.02em;font-stretch:75%;color:var(--hot)}
+/* téléphone : barre resserrée pour que tous les onglets (Dimension compris) rentrent */
+@media(max-width:760px){
+nav{padding:10px 8px}nav.on{padding-block:6px}nav .logo img,nav.on .logo img{height:20px;margin-right:0}
+nav .links a{flex-shrink:0;padding:10px 3px;font-size:10.5px;letter-spacing:0}nav .links a.book{margin-left:2px;padding-inline:6px}
+nav .links a.dim{margin-left:2px;padding:5px 5px 4px}nav .links a.dim small{font-size:7px;letter-spacing:.2em;margin-right:-.2em}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Menu">
+  <a class="logo" href="#top" aria-label="COIL, retour en haut"><img src="img/logo.png" alt="CØÍL"></a>
+  <div class="links">
+    <span class="ind" aria-hidden="true"></span>
+    <a href="#musique"><span data-t="Musique">Musique</span></a>
+    <a href="#dates"><span data-t="Dates">Dates</span></a>
+    <a href="#videos"><span data-t="Vidéos">Vidéos</span></a>
+    <a href="#bio"><span data-t="Bio">Bio</span></a>
+    <a class="dim" href="dimension.html"><span data-t="Dimension">Dimension</span><small>Event</small></a>
+    <a class="book" href="#booking"><span data-t="Booking">Booking</span></a>
+  </div>
+  <i class="prog" aria-hidden="true"></i>
+  <button class="lang" type="button" role="switch" aria-checked="false" aria-label="Langue du site"><span><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/></svg>FR</span><span><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#uk)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>EN</span></button>
+</nav>
+
+<header id="top" class="hero band">
+  <video class="hvid" src="video/hero-red.mp4" poster="img/p4.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><span class="htint" aria-hidden="true"></span><script>{const v=document.querySelector(".hvid"),go=()=>v.play().catch(()=>{});go();v.addEventListener("canplay",go,{once:true});["pointerdown","touchstart","scroll","keydown"].forEach(e=>addEventListener(e,go,{once:true,passive:true}))}</script>
+  <div class="wrap">
+    <h1><img src="img/logo-3d.png" alt="COIL"></h1>
+    <div class="soc" id="soc"></div>
+    <div class="hbtns"><a class="btn" href="#musique">Écouter</a><a class="btn ghost" href="#booking">Booking</a></div>
+  </div>
+</header>
+
+<div class="xband" aria-hidden="true">
+  <div class="marq x2 rev"><div id="m1b"></div><div></div></div>
+  <div class="marq x1"><div id="m1"></div><div></div></div>
+</div>
+
+<section class="band" aria-label="Chiffres">
+  <div class="wrap">
+    <div class="totals">
+      <div class="tot red big"><p class="k" style="grid-column:1/-1;margin:0">Toutes plateformes confondues</p>
+        <div>
+          <b id="t-subs"></b>
+          <span>abonnés</span>
+        </div>
+        <div>
+          <b id="t-str"></b>
+          <span>streams</span>
+        </div>
+        <div>
+          <b>145</b>
+          <span>pays</span>
+        </div>
+        <div>
+          <b>20K</b>
+          <span>supports d'artistes</span>
+        </div>
+      </div>
+    </div>
+    <a class="live" href="https://open.spotify.com/artist/5pD2IGUrSinMBNjcJWVL52" rel="noopener">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="lp">Spotify</span>
+      <b id="t-list"></b>
+      <span>auditeurs mensuels</span>
+    </a>
+    <p class="asof">Chiffres au 19 décembre 2026.</p>
+  </div>
+</section>
+
+<section id="musique" class="band" style="padding-top:0">
+  <div class="wrap">
+    <p class="lbl">Musique</p>
+    <h2>Les plus écoutés</h2>
+    <div class="feat">
+      <div class="cover">
+        <small>Dernière sortie</small>
+        <b>Hades</b>
+        <span>Single · 6 novembre 2026</span>
+        <a class="btn" href="https://open.spotify.com/album/3ykWYfNI9CMJJzvjcVQ56Z" rel="noopener" style="justify-self:start">Écouter ↗</a>
+      </div>
+      <div>
+        <ol class="tracks" id="tracks"></ol>
+        <p style="margin-top:28px"><a class="btn" href="https://open.spotify.com/artist/5pD2IGUrSinMBNjcJWVL52" rel="noopener">Tout écouter sur Spotify</a><a class="btn ghost" href="https://soundcloud.com/coilmusicc" rel="noopener">SoundCloud</a><a class="btn ghost" href="https://music.apple.com/fr/artist/coil/1533946861" rel="noopener">Apple Music</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="supports" style="padding-block:40px 80px">
+  <div class="wrap" style="padding-inline:max(5vw,16px)">
+    <p class="lbl">Ils jouent ses tracks</p>
+  </div>
+  <div class="marq dark" aria-hidden="true"><div id="m2"></div><div></div></div>
+  <p id="artists" class="wrap" style="padding-inline:max(5vw,16px);color:var(--soft);font-size:15px"></p>
+</section>
+
+<section id="dates" class="band" style="background:#000">
+  <div class="wrap">
+    <p class="lbl">Sur scène</p>
+    <h2>Prochaines dates</h2>
+    <div class="next">
+      <time datetime="2027-01-22"><b>22</b><span>janv 2027</span></time>
+      <div><h3>Dieze Warehouse · Schranz Nation avec Luciid</h3><p>Montpellier · vendredi 23h59</p></div>
+      <a class="btn" href="https://shotgun.live/fr/events/schranznation1" rel="noopener">Infos ↗</a>
+    </div>
+    <div class="next">
+      <time datetime="2027-02-06"><b>06</b><span>fév 2027</span></time>
+      <div><h3>Le Petit Salon · avec Vendex</h3><p>Lyon · samedi 23h30</p></div>
+      <a class="btn" href="https://open.spotify.com/concert/0eUDqHjgKWfj8HuS6eIrKV" rel="noopener">Infos ↗</a>
+    </div>
+    <div class="next">
+      <time datetime="2027-02-19"><b>19</b><span>fév 2027</span></time>
+      <div><h3>La Rhapsodie · Dimension x Light or Shadow</h3><p>Biarritz · vendredi 23h59</p></div>
+      <a class="btn" href="https://shotgun.live/fr/events/dimension-x-light-or-shadow" rel="noopener">Infos ↗</a>
+    </div>
+    <h2 class="past-h">Dates récentes passées</h2>
+    <ol class="past" id="past"></ol>
+    <div class="reach">
+      <div class="rtabs" role="tablist" aria-label="Tournée">
+        <button role="tab" aria-selected="true" aria-controls="cities"><b id="n-cities"></b><span>villes</span></button>
+        <button role="tab" aria-selected="false" aria-controls="orgs"><b id="n-orgs"></b><span>collectifs</span></button>
+        <button role="tab" aria-selected="false" aria-controls="countries"><b id="n-countries"></b><span>pays</span></button>
+      </div>
+      <ol class="rlist" id="cities" role="tabpanel"></ol>
+      <ol class="rlist" id="orgs" role="tabpanel" hidden></ol>
+      <ol class="rlist" id="countries" role="tabpanel" hidden></ol>
+    </div>
+    <p class="lbl">Il a déjà joué à</p>
+    <ul class="chips" id="gigs"></ul>
+  </div>
+</section>
+
+<section id="videos" class="band">
+  <div class="wrap">
+    <p class="lbl">Behind the decks</p>
+    <h2>Vidéos</h2>
+    <div class="vids" id="vids"></div>
+    <a class="btn" href="https://www.youtube.com/@coilmusic_" rel="noopener">Toute la chaîne YouTube ↗</a>
+  </div>
+</section>
+
+<section class="dimtease" aria-labelledby="dim-h">
+  <a class="wrap" href="dimension.html">
+    <img src="img/dimension-logo.png" alt="" loading="lazy">
+    <div>
+      <p class="lbl">Son orga</p>
+      <h2 id="dim-h">Dimension</h2>
+      <p>Le concept de soirées créé par COIL : schranz to other dimension, écrans LED et scénographie sur mesure.</p>
+      <span class="btn">Découvrir Dimension →</span>
+    </div>
+  </a>
+</section>
+<section id="bio" class="band" style="background:#000">
+  <div class="wrap about">
+    <figure class="bio-ph"><img src="img/bio.jpg" alt="Coil aux platines devant un écran LED géant, face à la foule"></figure>
+    <div class="bio-tx">
+      <p class="lbl">L'artiste</p>
+      <h2>Schranz,<br>made in Lyon</h2>
+      <p>Animé par la volonté de créer son propre univers, COIL mêle des sonorités issues de différents styles à la schranz, en y apportant sa touche personnelle. Aux platines depuis 2018, il s'est d'abord consacré exclusivement à la production de ses morceaux durant une longue période d'apprentissage. Ce sont toutefois les deux dernières années qui lui ont permis de se propulser sur le devant de la scène et des plateformes de streaming.</p>
+      <p>Originaire de Toulouse et installé à Lyon, Coil est aujourd'hui un acteur majeur de la scène schranz française. Il figure également parmi les artistes émergents les plus écoutés du genre.</p>
+      <p>Influencé par les mélodies émotionnelles et l'énergie brute de la schranz, il produit l'intégralité de ses morceaux et façonne un univers singulier qui rend chacune de ses performances unique.</p>
+      <p>Derrière les platines, Coil évolue principalement dans un registre schranz, mais sa force réside dans sa capacité à fusionner avec précision différentes influences. Il intègre des éléments d'industrial, de hard techno et de hard groove dans des sets construits avec une approche à la fois minutieuse et instinctive, constamment adaptée à l'énergie du public.</p>
+    </div>
+  </div>
+</section>
+
+<section id="booking" class="band">
+  <div class="wrap book">
+    <div>
+      <p class="lbl">Clubs · festivals · events</p>
+      <h2>Book<br>COIL</h2>
+      <p>Pour toute demande de date, écris directement à :</p>
+      <a class="mail" href="mailto:coilmusicc@gmail.com">coilmusicc@gmail.com</a>
+      <div class="soc" id="soc2"></div>
+    </div>
+    <form id="rider">
+      <h3>Rider et presskit</h3>
+      <p>Organisateurs et presse : demande le rider technique ou le presskit, ils te seront envoyés par mail.</p>
+      <label>Nom<input id="f-nom" required autocomplete="name"></label>
+      <label>Email<input id="f-mail" type="email" required autocomplete="email"></label>
+      <label>Structure ou événement<input id="f-org"></label>
+      <div class="checks">
+        <label><input type="checkbox" id="f-rider" checked> Rider technique</label>
+        <label><input type="checkbox" id="f-kit"> Presskit</label>
+      </div>
+      <label>Message (optionnel)<textarea id="f-msg" rows="3"></textarea></label>
+      <button class="btn" type="submit" style="justify-self:start">Envoyer la demande</button>
+      <p id="done" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 COIL</span>
+  <span>Lyon, France</span>
+</footer>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+
+  // chiffres relevés à la main le 19/12/2026 : modifier ici, les totaux se recalculent seuls
+  const subs=[["SoundCloud",9307,"https://soundcloud.com/coilmusicc"],["Instagram",6143,"https://www.instagram.com/coilmusic_/"],["Spotify",4000,"https://open.spotify.com/artist/5pD2IGUrSinMBNjcJWVL52"],["TikTok",2793,"https://www.tiktok.com/@coilmusic"],["Apple Music",2000,"https://music.apple.com/fr/artist/coil/1533946861"],["YouTube",565,"https://www.youtube.com/@coilmusic_"]];
+  // streams : Spotify = streams 2026 du Wrapped (post Insta du 02/12/2026), SoundCloud = somme des écoutes de 38 titres, YouTube = vues totales de la chaîne
+  const streams=[["Spotify",1000000,"https://open.spotify.com/artist/5pD2IGUrSinMBNjcJWVL52"],["SoundCloud",1063608,"https://soundcloud.com/coilmusicc"],["YouTube",156374,"https://www.youtube.com/@coilmusic_"]];
+  const listeners=[["Spotify",35767,"https://open.spotify.com/artist/5pD2IGUrSinMBNjcJWVL52"]];
+  const k=n=>(n>=1e6?(n/1e6).toFixed(1)+'M':n>=1000?(n/1000).toFixed(1)+'K':String(n)).replace('.0','').replace('.',',');
+  const fill=(list,tot,bars)=>{
+    const sum=list.reduce((s,[,n])=>s+n,0),max=Math.max(...list.map(([,n])=>n));
+    $(tot).textContent=k(sum);
+    if($(bars))$(bars).innerHTML=list.map(([p,n,u])=>`<a class="bar" href="${u}" rel="noopener"><span>${p}</span><i style="--w:${n/max*100}%"></i><em>${k(n)}</em></a>`).join('');
+  };
+  fill(subs,'t-subs','b-subs');
+  fill(streams,'t-str','b-str');
+  $('t-list').textContent=k(listeners[0][1]);
+  const socials=[["Instagram","https://www.instagram.com/coilmusic_/"],["Spotify","https://open.spotify.com/artist/5pD2IGUrSinMBNjcJWVL52"],["Apple Music","https://music.apple.com/fr/artist/coil/1533946861"],["SoundCloud","https://soundcloud.com/coilmusicc"],["TikTok","https://www.tiktok.com/@coilmusic"],["YouTube","https://www.youtube.com/@coilmusic_"]];
+  // logos des réseaux (dessinés en SVG) et couleur de marque de chaque bouton
+  const ICON={
+    Instagram:['#E1306C','<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/>'],
+    Spotify:['#1DB954','<circle cx="12" cy="12" r="10" fill="currentColor"/><g fill="none" stroke="var(--sb)" stroke-linecap="round"><path d="M6.8 9.3c3.6-1.1 7.7-.8 10.6 1" stroke-width="2"/><path d="M7.4 12.6c3-.8 6.1-.5 8.6 1" stroke-width="1.7"/><path d="M8 15.7c2.4-.6 4.6-.4 6.6.7" stroke-width="1.4"/></g>'],
+    'Apple Music':['#FA243C','<path d="M9 17.5V6.2l11-2.2v11.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.8" fill="currentColor"/><circle cx="17.5" cy="15.3" r="2.8" fill="currentColor"/>'],
+    SoundCloud:['#FF5500','<path d="M10.5 17.5V8.6a5.6 5.6 0 0 1 9.4 3.4 2.8 2.8 0 0 1 .4 5.5Z" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 10v7.5M5.5 11.5v6M3 13.5v4"/></g>'],
+    TikTok:['#FE2C55','<path d="M13.5 3h3.2a4.3 4.3 0 0 0 4.3 4.1v3.2a7.4 7.4 0 0 1-4.3-1.4v6.3a6.2 6.2 0 1 1-6.2-6.2v3.3a2.9 2.9 0 1 0 3 2.9Z" fill="currentColor"/>'],
+    YouTube:['#FF0000','<rect x="1.5" y="5" width="21" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5.2-3Z" fill="var(--sb)"/>']};
+  $('soc').innerHTML=$('soc2').innerHTML=socials.map(([n,u])=>{const [c,p]=ICON[n]||['#fff',''];return `<a href="${u}" rel="noopener" style="--b:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${n}</a>`}).join('');
+
+  // bandeaux : contenu doublé pour une boucle sans trou
+  // '|' = trait séparateur ; '~mot' = mot en contour (lettres évidées)
+  const loop=(id,words)=>{const h=words.concat(words).map(w=>w==='|'?'<span class="sep"></span>':w[0]==='~'?`<span class="o">${w.slice(1)}</span>`:`<span>${w}</span>`).join('');const el=$(id);el.innerHTML=h;el.nextElementSibling.innerHTML=h};
+  loop('m1',Array(3).fill(["Schranz to other dimension","|","~Schranz to other dimension","|","~Schranzy","|"]).flat());
+  loop('m1b',Array(3).fill(["~Schranz to other dimension","|","~Schranz to other dimension","|","~Schranzy","|"]).flat());
+  const artists=["Nikolina","Cloudy","Fatima Hadji","Azyr","XRTN","CLTX","Kuko","Vendex","Svetec","Luciid","Less"];
+  loop('m2',artists);
+  $('artists').textContent=artists.join(', ')+' et bien d\'autres.';
+
+  // 5e valeur : streams Spotify relevés à la main (page artiste Spotify) le 21/12/2026
+  const tracks=[
+    ["Skyfall (Schranz vision)","Single · 2026","4oB3sRCTeLE8JOBtUOagfO","skyfall",149411],
+    ["Dark Beach (Schranz vision)","Single","6I8qz0HzJUzm3u92v1J9l8","darkbeach",462365],
+    ["Overflow","avec INNERGATED","3a0kiG19TzS8Vq4DitOQi2","overflow",112312]
+  ];
+  $('tracks').innerHTML=tracks.map(([t,s,id,c,n])=>`<li><a href="https://open.spotify.com/track/${id}" rel="noopener"><span class="art"><img src="img/c-${c}.jpg" alt="Pochette de ${t}" loading="lazy"></span><div><b>${t}</b><span>${s}</span>${n?`<small class="sc"><b>${n.toLocaleString('fr-FR')}</b> streams</small>`:''}</div><em>Écouter</em></a></li>`).join('');
+
+  // [nom, détail à droite, compte Instagram sans @ (vide = pas de lien)]
+  const cities=[['Los Angeles','États-Unis'],['Francfort','Allemagne'],['Lyon','France'],['Paris','France'],['Bordeaux','France'],['Montpellier','France'],['Nice','France'],['Lille','France'],['Nantes','France'],['Biarritz','France'],['Aix-les-Bains','France'],['Rouen','France']];
+  const countries=[['France',''],['États-Unis','Los Angeles'],['Allemagne','Francfort'],['Italie',''],['Suisse','']];
+  const orgs=[['23:59','Lyon','2359_events'],['We Are One','Francfort','weareone_kollektiv'],['TMW','Los Angeles','techmywarehousela'],['PH4','Marseille','ph4.records'],['Frixion','Lyon','frixion_lyon'],['Light or Shadow','Biarritz','lightorshadow'],['HFL Production','Bordeaux','hfl_production']];
+  const row=([n,d,ig],i)=>{const inner=`<i>${String(i+1).padStart(2,'0')}</i><span>${n}</span><small>${d}</small>${ig?'<em aria-hidden="true">↗</em>':''}`;return `<li>${ig?`<a href="https://www.instagram.com/${ig}/" target="_blank" rel="noopener">${inner}</a>`:`<div>${inner}</div>`}</li>`};
+  [['cities',cities],['orgs',orgs],['countries',countries]].forEach(([id,l])=>{$(id).innerHTML=l.map(row).join('');$('n-'+id).textContent=l.length});
+  document.querySelectorAll('.rtabs [role=tab]').forEach((t,_,all)=>t.addEventListener('click',()=>all.forEach(o=>{const on=o===t;o.setAttribute('aria-selected',on);$(o.getAttribute('aria-controls')).hidden=!on})));
+  // années reprises de ton portfolio ; les lieux sans année connue ne sont pas listés ici
+  const past=[[2026,'Petit Salon (Acte 2, visual show)','Lyon'],[2026,'Petit Salon (grande salle)','Lyon'],[2026,'Entrepôt','Bordeaux']];
+  $('past').innerHTML=past.map(([y,l,c])=>`<li><time>${y}</time><b>${l}</b><span>${c}</span></li>`).join('');
+  $('gigs').innerHTML=["Petit Salon, Lyon (Acte 2, visual show)","Petit Salon, Lyon (grande salle)","L'Avenue 45, Lyon","Le Tank, Lyon","Soundfactory, Lyon","Le Terminus, Paris","Hangar DS, Bordeaux","Entrepôt, Bordeaux","Melomane, Montpellier","Dieze Warehouse, Montpellier","L'Underboum, Montpellier","Slalom, Lille","Le 109, Nice","Warehouse, Nantes","La Rhapsodie, Biarritz","Musilac Boat Festival, Aix-les-Bains","Spot Club, Rouen","TMW (soirée privée), Los Angeles","Ninkasi Kao","Le Luna","Nexus","MTW Club","La Suite","Blue Coast"].map(g=>`<li>${g}</li>`).join('');
+
+  // vidéos YouTube : vignette locale, le lecteur YouTube ne se charge qu'au clic (page plus légère, pas de cookies avant lecture)
+  const vids=[["J2RrdkGxuaA","Nowhere · Hangar DS, Bordeaux","Full set · décembre 2025"],["kTwuYFB1F9M","Schranz hybrid set · Le Petit Salon, Lyon","Show vidéo · 2026"],["r_SroTUGpdY","Vlog Los Angeles","Ma première date à L.A."],["d4udUA_nOgg","Your Mind (intro) · Warehouse, Nantes","Live · 2024"]];
+  $('vids').innerHTML=vids.map(([id,t,s],i)=>`<figure class="vid${i?'':' big'}"><button class="vplay" type="button" data-id="${id}" aria-label="${t}"><img src="img/v-${id}.jpg" alt="" loading="lazy"><span class="pi" aria-hidden="true"></span></button><figcaption><b>${t}</b><span>${s}</span></figcaption></figure>`).join('');
+  $('vids').addEventListener('click',e=>{const b=e.target.closest('.vplay');if(!b)return;const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0`;f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;b.replaceWith(f)});
+
+  // shortcut: le formulaire ouvre la messagerie du visiteur (mailto), pas d'envoi serveur ; passer à Netlify Forms une fois le site hébergé
+  $('rider').addEventListener('submit',e=>{
+    e.preventDefault();
+    const want=[$('f-rider').checked&&'rider technique',$('f-kit').checked&&'presskit'].filter(Boolean).join(' et ')||'infos';
+    const body=`Nom : ${$('f-nom').value}\nEmail : ${$('f-mail').value}\nStructure : ${$('f-org').value}\nDemande : ${want}\n\n${$('f-msg').value}`;
+    location.href=`mailto:coilmusicc@gmail.com?subject=${encodeURIComponent('Demande '+want+' – '+$('f-nom').value)}&body=${encodeURIComponent(body)}`;
+    $('done').textContent='Ta messagerie va s\'ouvrir avec la demande prête. Si rien ne se passe, écris à coilmusicc@gmail.com.';
+  });
+}
+</script>
+<div class="trail" aria-hidden="true"></div>
+<script>
+{
+  // traînée : chaque point suit le précédent avec du retard, de plus en plus petit et transparent
+  const ok=matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)');
+  const box=document.querySelector('.trail'),N=18;
+  box.innerHTML=Array.from({length:N},(_,i)=>{const s=i?Math.max(3,12-i*.5):10;return `<i style="width:${s}px;height:${s}px;margin:${-s/2}px 0 0 ${-s/2}px;opacity:${i?(1-i/N)*.85:1}"></i>`}).join('');
+  const dots=[...box.children],pts=dots.map(()=>({x:-100,y:-100}));
+  box.insertAdjacentHTML('beforeend','<span class="cube"><b>'+'<s></s>'.repeat(6)+'</b></span>');
+  const cube=box.lastChild,cb=cube.firstChild;let rx=-20,ry=30,px=-100,py=-100;
+  let x=-100,y=-100,on=false;
+  addEventListener('mousemove',e=>{
+    x=e.clientX;y=e.clientY;
+    if(!on&&ok.matches){on=true;document.documentElement.classList.add('cc');pts.forEach(p=>{p.x=x;p.y=y});requestAnimationFrame(tick)}
+    box.classList.toggle('big',!!e.target.closest('a,button,input,textarea,label,.vplay'));
+  });
+  document.addEventListener('mouseleave',()=>box.style.opacity=0);
+  document.addEventListener('mouseenter',()=>box.style.opacity=1);
+  function tick(){
+    pts[0].x=x;pts[0].y=y;
+    for(let i=1;i<N;i++){pts[i].x+=(pts[i-1].x-pts[i].x)*.45;pts[i].y+=(pts[i-1].y-pts[i].y)*.45}
+    dots.forEach((d,i)=>d.style.transform=`translate(${pts[i].x}px,${pts[i].y}px)`);
+    rx-=(y-py)*.9;ry+=(x-px)*.9+.6;px=x;py=y;
+    cube.style.transform=`translate(${x}px,${y}px)`;cb.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+    requestAnimationFrame(tick);
+  }
+}
+</script>
+<script>
+{
+  {const ab=document.querySelector(".about"),sec=document.getElementById("bio");let tk=0;const up=()=>{tk=0;const r=sec.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2)/(innerHeight/2+r.height/2);ab.style.setProperty("--p",Math.max(-1,Math.min(1,c)).toFixed(3))};addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(up)},{passive:true});addEventListener("resize",up);up()}
+  const nav=document.querySelector('nav'),ind=nav.querySelector('.ind'),links=[...nav.querySelectorAll('.links a:not(.book)')];
+  let cur=null;
+  const move=a=>{if(!a){ind.style.opacity=0;return}ind.style.left=a.offsetLeft+'px';ind.style.width=a.offsetWidth+'px';ind.style.opacity=1};
+  links.forEach(a=>{a.addEventListener('mouseenter',()=>move(a));a.addEventListener('focus',()=>move(a))});
+  nav.querySelector('.links').addEventListener('mouseleave',()=>move(cur));
+  // section en cours : le bloc rouge s'y pose tout seul pendant le scroll
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cur=links.find(a=>a.hash==='#'+e.target.id)||null;links.forEach(a=>a.classList.toggle('cur',a===cur));move(cur)}}),{rootMargin:'-45% 0px -50% 0px'});
+  ['top','musique','dates','videos','bio','booking'].forEach(id=>{const s=document.getElementById(id);if(s)spy.observe(s)});
+  let tick=false;
+  addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const h=document.documentElement;nav.classList.toggle('on',scrollY>40);nav.style.setProperty('--p',scrollY/Math.max(1,h.scrollHeight-innerHeight));tick=false})},{passive:true});
+}
+</script>
+<script>
+{
+  // traduction FR -> EN : chaque texte français affiché => sa version anglaise (le français reste la version de base)
+  const EN={
+"Musique":"Music","Écouter":"Listen","Écouter ↗":"Listen ↗","Toutes plateformes confondues":"All platforms combined","abonnés":"followers","pays":"countries","supports d'artistes":"artist supports","auditeurs mensuels":"monthly listeners","Chiffres au 19 décembre 2026.":"Figures as of December 19, 2026.",
+"Les plus écoutés":"Most played","Dernière sortie":"Latest release","Single · 6 novembre 2026":"Single · November 6, 2026","avec INNERGATED":"with INNERGATED","Tout écouter sur Spotify":"Listen to everything on Spotify",
+"Ils jouent ses tracks":"They play his tracks","Nikolina, Cloudy, Fatima Hadji, Azyr, XRTN, CLTX, Kuko, Vendex, Svetec, Luciid, Less et bien d'autres.":"Nikolina, Cloudy, Fatima Hadji, Azyr, XRTN, CLTX, Kuko, Vendex, Svetec, Luciid, Less and many more.",
+"Sur scène":"On stage","Prochaines dates":"Upcoming dates","fév 2027":"Feb 2027","janv 2027":"Jan 2027","Dieze Warehouse · Schranz Nation avec Luciid":"Dieze Warehouse · Schranz Nation with Luciid","Montpellier · vendredi 23h59":"Montpellier · Friday 11:59 pm","Le Petit Salon · avec Vendex":"Le Petit Salon · with Vendex","Lyon · samedi 23h30":"Lyon · Saturday 11:30 pm","Biarritz · vendredi 23h59":"Biarritz · Friday 11:59 pm","Infos ↗":"Info ↗",
+"Dates récentes passées":"Recent past dates","Petit Salon (grande salle)":"Petit Salon (main room)","Petit Salon, Lyon (grande salle)":"Petit Salon, Lyon (main room)",
+"villes":"cities","Francfort":"Frankfurt","Tournée":"Tour","collectifs":"collectives","Allemagne":"Germany","États-Unis":"United States","Italie":"Italy","Suisse":"Switzerland",
+"Vidéos":"Videos","Toute la chaîne YouTube ↗":"Full YouTube channel ↗","Full set · décembre 2025":"Full set · December 2025","Show vidéo · 2026":"Video show · 2026","Ma première date à L.A.":"My first gig in L.A.","Clip":"Music video","Clip · novembre 2026":"Music video · November 2026",
+"Son orga":"His event series","Le concept de soirées créé par COIL : schranz to other dimension, écrans LED et scénographie sur mesure.":"The party concept created by COIL: schranz to other dimension, LED screens and custom stage design.","Découvrir Dimension →":"Discover Dimension →",
+"Il a déjà joué à":"He has played at","TMW (soirée privée), Los Angeles":"TMW (private party), Los Angeles","Certaines photos : Fabien Jouanne":"Some photos: Fabien Jouanne","L'artiste":"The artist",
+"Animé par la volonté de créer son propre univers, COIL mêle des sonorités issues de différents styles à la schranz, en y apportant sa touche personnelle. Aux platines depuis 2018, il s'est d'abord consacré exclusivement à la production de ses morceaux durant une longue période d'apprentissage. Ce sont toutefois les deux dernières années qui lui ont permis de se propulser sur le devant de la scène et des plateformes de streaming.":"Driven by the desire to build his own universe, COIL blends sounds from different styles into schranz, adding his own personal touch. Behind the decks since 2018, he first devoted himself entirely to producing his own tracks during a long learning period. But it is the last two years that have propelled him to the forefront of the scene and the streaming platforms.",
+"Originaire de Toulouse et installé à Lyon, Coil est aujourd'hui un acteur majeur de la scène schranz française. Il figure également parmi les artistes émergents les plus écoutés du genre.":"Originally from Toulouse and based in Lyon, Coil is now a major player on the French schranz scene. He is also one of the most-streamed emerging artists in the genre.",
+"Influencé par les mélodies émotionnelles et l'énergie brute de la schranz, il produit l'intégralité de ses morceaux et façonne un univers singulier qui rend chacune de ses performances unique.":"Influenced by the emotional melodies and raw energy of schranz, he produces all of his tracks himself and shapes a singular universe that makes every one of his performances unique.",
+"Derrière les platines, Coil évolue principalement dans un registre schranz, mais sa force réside dans sa capacité à fusionner avec précision différentes influences. Il intègre des éléments d'industrial, de hard techno et de hard groove dans des sets construits avec une approche à la fois minutieuse et instinctive, constamment adaptée à l'énergie du public.":"Behind the decks, Coil mainly plays schranz, but his strength lies in his ability to fuse different influences with precision. He weaves elements of industrial, hard techno and hard groove into sets built with an approach that is both meticulous and instinctive, constantly adapted to the energy of the crowd.",
+"Pour toute demande de date, écris directement à :":"For any booking request, write directly to:","Rider et presskit":"Rider & press kit","Organisateurs et presse : demande le rider technique ou le presskit, ils te seront envoyés par mail.":"Promoters and press: request the technical rider or the press kit and it will be sent to you by email.",
+"Nom":"Name","Structure ou événement":"Organization or event","Rider technique":"Technical rider","Presskit":"Press kit","Message (optionnel)":"Message (optional)","Envoyer la demande":"Send request",
+"COIL, retour en haut":"COIL, back to top","Chiffres":"Figures","Pochette de Skyfall (Schranz vision)":"Cover of Skyfall (Schranz vision)","Pochette de Dark Beach (Schranz vision)":"Cover of Dark Beach (Schranz vision)","Pochette de Overflow":"Cover of Overflow",
+"Galerie de photos de live":"Live photo gallery","Coil aux platines sous les projecteurs":"Coil on the decks under the spotlights","Coil en live":"Coil live","Coil aux platines sous les lasers":"Coil on the decks under the lasers","Coil en live, photo Fabien Jouanne":"Coil live, photo by Fabien Jouanne","Photo précédente":"Previous photo","Photo suivante":"Next photo","Coil aux platines devant un écran LED géant, face à la foule":"Coil on the decks in front of a giant LED screen, facing the crowd","Langue du site":"Site language"};
+  const FR=Object.fromEntries(Object.entries(EN).map(([f,e])=>[e,f])),ATTR=['aria-label','alt','placeholder','data-t'];
+  function apply(lang){
+    const map=lang==='en'?EN:FR;
+    const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+    while(n=w.nextNode()){const k=n.nodeValue.trim().replace(/\s+/g,' ');if(map[k])n.nodeValue=n.nodeValue.replace(n.nodeValue.trim(),map[k])}
+    document.querySelectorAll(ATTR.map(a=>`[${a}]`).join()).forEach(e=>ATTR.forEach(a=>{const v=e.getAttribute(a);if(v&&map[v])e.setAttribute(a,map[v])}));
+    document.documentElement.lang=lang;
+    sw.setAttribute('aria-checked',lang==='en');
+  }
+  const sw=document.querySelector('.lang');let lang='fr';
+  try{if(localStorage.getItem('coil-lang')==='en')lang='en'}catch(e){}
+  sw.addEventListener('click',()=>{lang=lang==='fr'?'en':'fr';apply(lang);try{localStorage.setItem('coil-lang',lang)}catch(e){}});
+  if(lang==='en')apply('en');
+}
+{const t=document.querySelector(".tot.big");if(t){t.addEventListener("pointermove",e=>{const r=t.getBoundingClientRect();t.style.setProperty("--mx",e.clientX-r.left+"px");t.style.setProperty("--my",e.clientY-r.top+"px")});if(!matchMedia("(prefers-reduced-motion:reduce)").matches)t.querySelectorAll(":scope>div").forEach(d=>d.addEventListener("mouseenter",()=>{const b=d.querySelector("b");if(!b||b.dataset.run)return;b.dataset.run=1;const o=b.textContent;let i=0;const id=setInterval(()=>{b.textContent=o.replace(/\d/g,()=>Math.random()*10|0);if(++i>9){clearInterval(id);b.textContent=o;delete b.dataset.run}},40)}))}}
+{const t=document.querySelector(".tot.big");if(t&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+/* pixels "dimensionnels" : grille de carrés qui s'allument en noir autour de la souris, laissent une traînée et scintillent en blanc */
+const c=document.createElement("canvas"),x=c.getContext("2d"),S=18;t.prepend(c);let W,H,C,R,v,mx=-1e3,my=-1e3,on=false,raf=0;
+const fit=()=>{const r=t.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);C=Math.ceil(W/S);R=Math.ceil(H/S);v=new Float32Array(C*R)};
+const draw=()=>{x.clearRect(0,0,W,H);let alive=false;for(let j=0;j<R;j++)for(let i=0;i<C;i++){const k=j*C+i,cx=i*S+S/2,cy=j*S+S/2,d=Math.hypot(cx-mx,cy-my),f=on?Math.max(0,1-d/150):0;let a=v[k]=Math.max(v[k]*.93,f*f*(.75+Math.random()*.25));if(a<.02)continue;alive=true;const s=S*Math.min(1,.25+a);x.fillStyle=Math.random()<a*.012?"rgba(255,255,255,.45)":"rgba(0,0,0,"+Math.min(1,a*1.3)+")";x.fillRect(cx-s/2,cy-s/2,s-1,s-1)}raf=alive||on?requestAnimationFrame(draw):0};
+const go=()=>{if(!raf)raf=requestAnimationFrame(draw)};fit();addEventListener("resize",fit);
+t.addEventListener("pointermove",e=>{const r=t.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;on=true;go()});t.addEventListener("pointerleave",()=>{on=false})}}
+{const h=document.querySelector(".hbtns");if(h&&!matchMedia("(prefers-reduced-motion:reduce)").matches){let tk=0;const up=()=>{tk=0;h.style.setProperty("--p",Math.min(1,scrollY/(innerHeight*.55)).toFixed(3))};addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(up)},{passive:true});up()}}
+</script>
+</body>
+</html>
